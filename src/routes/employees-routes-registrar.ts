@@ -1,5 +1,5 @@
 import { Express } from 'express';
-import * as asyncHandler from 'express-async-handler';
+import asyncHandler from 'express-async-handler';
 import { EmployeesController } from '../controllers/employees-controller';
 import { ExpressError } from '../express-error';
 import { EmployeeNotFoundError } from '../controllers/employee-not-found-error';
