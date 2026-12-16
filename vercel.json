@@ -2,6 +2,6 @@
   "buildCommand": "npm run build",
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
   "functions": {
-    "api/index.js": { "includeFiles": "dist/**" }
+    "api/index.js": { "includeFiles": "{dist/**,node_modules/swagger-ui-dist/**}" }
   }
 }

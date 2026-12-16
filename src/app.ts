@@ -1,5 +1,4 @@
 import express = require('express');
-import * as http from 'http';
 import * as swaggerUi from 'swagger-ui-express';
 import * as yaml from 'yamljs';
 import * as OpenApiValidator from 'express-openapi-validator';

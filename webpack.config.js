@@ -10,7 +10,7 @@ module.exports = {
     filename: 'app.js',
     library: { type: 'commonjs2' }
   },
-  externals: nodeExternals(),
+  externals: [nodeExternals({ allowlist: [] })],
   devtool: 'inline-source-map',
   module: {
     rules: [
