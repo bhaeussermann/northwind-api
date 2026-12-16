@@ -3,12 +3,13 @@ const nodeExternals = require('webpack-node-externals');
 const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = {
-  entry: './src/server.ts',
-  output: {
-    filename: 'app.js',
-    path: path.resolve(__dirname, 'dist')
-  },
   target: 'node',
+  entry: './src/app.ts',
+  output: {
+    path: path.resolve(__dirname, 'dist'),
+    filename: 'app.js',
+    library: { type: 'commonjs2' }
+  },
   externals: nodeExternals(),
   devtool: 'inline-source-map',
   module: {

@@ -33,5 +33,8 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-http.createServer(app).listen(port);
-console.log('Employees API server started on port ' + port);
+if (!process.env.VERCEL) {
+  app.listen(port, () => console.log('Employees API server started on port ' + port));
+}
+
+module.exports = app
