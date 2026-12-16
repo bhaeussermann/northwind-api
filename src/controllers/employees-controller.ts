@@ -1,7 +1,7 @@
 import { Pool } from 'pg';
-import * as Cursor from 'pg-cursor';
+import Cursor from 'pg-cursor';
 import { Employee, EmployeeWithId } from '../models/employee';
-import moment = require('moment');
+import moment from 'moment';
 import { EmployeeNotFoundError } from './employee-not-found-error';
 
 export class EmployeesController {
@@ -13,9 +13,9 @@ export class EmployeesController {
 
   async getEmployees(): Promise<EmployeeWithId[]> {
     const client = await this.pool.connect();
-    let cursor: Cursor;
+    let cursor: Cursor | null = null;
     try {
-      cursor = await client.query(
+      cursor = client.query(
         new Cursor('SELECT "employee_id" id, "last_name" lastname, "first_name" firstname, "title" title, "birth_date" birthdate FROM employees'));
       let employees: EmployeeWithId[] = [];
       let didReadRows: boolean;
@@ -62,7 +62,7 @@ export class EmployeesController {
   }
 
   async updateEmployee(employeeId: number, employee: Employee): Promise<void> {
-    let assignmentsExpressions = [];
+    let assignmentsExpressions: string[] = [];
     let parameters = [ employeeId ];
 
     const addAssignment = (columnName: string, value: any, valueType: 'text' | 'integer' | 'date' = 'text') => {
